@@ -2,7 +2,7 @@ import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
 
 const uri = process.env.NEXT_PUBLIC_GRAPHQL_API_URL;
 
-console.log({ uri });
+console.log("GQL API URL :", uri);
 
 const client = new ApolloClient({
   cache: new InMemoryCache(),

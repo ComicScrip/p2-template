@@ -1,3 +1,0 @@
-mutation DeleteAd($deleteAdId: Int!) {
-  deleteAd(id: $deleteAdId)
-}

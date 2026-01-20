@@ -49,6 +49,19 @@ export default function Login() {
             inputProps={{
               ...register("password", {
                 required: "Le mot de passe est requis",
+                minLength: {
+                  value: 8,
+                  message: "Le mot de passe doit contenir au moins 8 caractères",
+                },
+                maxLength: {
+                  value: 128,
+                  message: "Le mot de passe ne peut pas dépasser 128 caractères",
+                },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                  message:
+                    "Le mot de passe doit contenir au moins une minuscule, une majuscule, un chiffre et un caractère spécial",
+                },
               }),
               type: "password",
               placeholder: "Votre mot de passe",

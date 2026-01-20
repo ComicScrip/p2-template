@@ -1,4 +1,5 @@
 import { DataSource } from "typeorm";
+import { User } from "../entities/User";
 import env from "../env";
 
 export default new DataSource({
@@ -8,7 +9,7 @@ export default new DataSource({
   password: env.DB_PASS,
   port: env.DB_PORT,
   database: env.DB_NAME,
-  entities: ["src/entities/*.ts"],
+  entities: [User],
   synchronize: true,
   //logging: true
 });

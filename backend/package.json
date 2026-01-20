@@ -1,7 +1,6 @@
 {
-  "name": "the-good-corner-backend",
+  "name": "p2-template-backend",
   "version": "0.0.1",
-  "description": "",
   "main": "src/index.ts",
   "scripts": {
     "dev": "ts-node-dev src/index.ts",
@@ -10,17 +9,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ComicScrip/the-good-corner-nov25.git"
+    "url": "git+https://github.com/ComicScrip/p2-template-nov25.git"
   },
-  "keywords": [
-    "ads"
-  ],
-  "author": "Pierre Genthon",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/ComicScrip/the-good-corner-nov25/issues"
+    "url": "https://github.com/ComicScrip/p2-template-nov25/issues"
   },
-  "homepage": "https://github.com/ComicScrip/the-good-corner-nov25#readme",
+  "homepage": "https://github.com/ComicScrip/p2-template-nov25#readme",
   "dependencies": {
     "@apollo/server": "^5.2.0",
     "@as-integrations/fastify": "^3.1.0",
@@ -37,7 +32,7 @@
     "ts-dotenv": "^0.9.1",
     "ts-node-dev": "^2.0.0",
     "type-graphql": "^2.0.0-rc.2",
-    "typeorm": "^0.3.27"
+    "typeorm": "^0.3.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.8",

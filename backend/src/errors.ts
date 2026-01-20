@@ -19,3 +19,11 @@ export class ForbiddenError extends GraphQLError {
     });
   }
 }
+
+export class NotFoundError extends GraphQLError {
+  constructor(params?: { message?: string }) {
+    super(params?.message || "The resource you asked for does not exist", {
+      extensions: { code: "NOT_FOUND", http: { status: 404 } },
+    });
+  }
+}
