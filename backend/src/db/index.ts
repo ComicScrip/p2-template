@@ -10,6 +10,6 @@ export default new DataSource({
   port: env.DB_PORT,
   database: env.DB_NAME,
   entities: [User],
-  synchronize: true,
+  synchronize: env.NODE_ENV !== "production",
   //logging: true
 });

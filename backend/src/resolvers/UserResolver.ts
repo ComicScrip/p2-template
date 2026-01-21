@@ -5,6 +5,10 @@ import { endSession, getCurrentUser, startSession } from "../auth";
 import { LoginInput, SignupInput, User } from "../entities/User";
 import type { GraphQLContext } from "../types";
 
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
 @Resolver()
 export default class UserResolver {
   @Query(() => [User])
@@ -16,14 +20,15 @@ export default class UserResolver {
   async signup(
     @Arg("data", () => SignupInput, { validate: true }) data: SignupInput,
   ) {
-    const existingUser = await User.findOne({ where: { email: data.email } });
+    const email = normalizeEmail(data.email);
+    const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
-      throw new GraphQLError("Un utilisateur avec cet email existe déjà", {
+      throw new GraphQLError("A user with this email already exists", {
         extensions: { code: "EMAIL_ALREADY_TAKEN", http: { status: 400 } },
       });
     }
     const hashedPassword = await hash(data.password);
-    const newUser = User.create({ ...data, hashedPassword });
+    const newUser = User.create({ email, hashedPassword });
     return await newUser.save();
   }
 
@@ -32,16 +37,17 @@ export default class UserResolver {
     @Arg("data", () => LoginInput, { validate: true }) data: LoginInput,
     @Ctx() context: GraphQLContext,
   ) {
-    const user = await User.findOne({ where: { email: data.email } });
+    const email = normalizeEmail(data.email);
+    const user = await User.findOne({ where: { email } });
     if (!user) {
-      throw new GraphQLError("Email ou mot de passe incorrect", {
+      throw new GraphQLError("Invalid email or password", {
         extensions: { code: "INVALID_CREDENTIALS", http: { status: 401 } },
       });
     }
 
     const isPasswordValid = await verify(user.hashedPassword, data.password);
     if (!isPasswordValid) {
-      throw new GraphQLError("Email ou mot de passe incorrect", {
+      throw new GraphQLError("Invalid email or password", {
         extensions: { code: "INVALID_CREDENTIALS", http: { status: 401 } },
       });
     }
